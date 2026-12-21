@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Offrir une Bague sans se Tromper : Guide + Méthode du Fil</title>
+<meta name="description" content="Comment offrir la bonne taille de bague à tout moment : guide complet, méthode du fil/du papier pour mesurer secrètement le doigt, astuces de joaillier et idées d'anniversaire.">
+<link rel="canonical" href="https://gaffari6.github.io/taille-bague/offrir-bague.html">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Méthode du fil pour trouver une taille de bague",
+  "url":"https://gaffari6.github.io/taille-bague/offrir-bague.html",
+  "applicationCategory":"LifestyleApplication",
+  "operatingSystem":"Any",
+  "browserRequirements":"Requires JavaScript",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}
+}
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>💍</span> Taille-Bague.fr</a>
+    <nav class="main">
+      <a href="index.html">Calculateur</a>
+      <a href="conversion-tailles-bague.html">Conversion des tailles</a>
+      <a href="valeur-or.html">Valeur de l'or</a>
+      <a href="offrir-bague.html">Offrir une bague</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Accueil</a> / Offrir une bague</div>
+
+<main>
+  <div class="hero">
+    <span class="badge">Guide + outil</span>
+    <h1>Offrir une bague <em>sans se tromper</em></h1>
+    <p class="lead">La méthode du fil, les plans B, et tout ce qu'un joaillier vous dirait : récolter la taille en secret, sans gâcher la surprise.</p>
+  </div>
+
+  <!-- OUTIL : MÉTHODE DU FIL -->
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:8px;color:var(--primary-dark)">Méthode du fil — convertir en taille</h2>
+        <p class="hint" style="margin-bottom:16px">1. Enroulez un fil ou un morceau de papier (non élastique) autour du doigt, sans serrer.<br>2. Marquez le point où le fil se rejoignait.<br>3. Mesurez cette longueur au millimètre avec une règle.<br>4. Saisissez-la ci-dessous.</p>
+
+        <div class="field">
+          <label for="fil">Longueur du fil — en mm (= tour du doigt)</label>
+          <input type="number" id="fil" min="35" max="80" step="0.5" placeholder="Ex : 52" inputmode="decimal">
+          <p class="hint">Astuce d'espion : réutilisez le fil d'une ancienne bague bien ajustée — il donne directement le tour intérieur.</p>
+        </div>
+
+        <button class="btn" id="calc" type="button">Trouver la taille →</button>
+      </div>
+
+      <div class="card">
+        <div class="result" id="result" aria-live="polite">
+          <p class="placeholder" id="placeholder">La taille à offrir s'affichera ici 👇<br>Mesurez le fil, saisissez la longueur en mm.</p>
+          <div id="resultBody" style="display:none">
+            <div class="size" id="sizeFR">—</div>
+            <div class="cup" id="sizeSub">—</div>
+            <p class="sub" id="resultSub"></p>
+            <div class="equivalences" id="eqs"></div>
+          </div>
+        </div>
+        <div class="notice" id="warn" style="display:none"></div>
+        <p class="hint" style="margin-top:14px;text-align:center">💡 En cas de doute, prenez <strong>une demi-taille au-dessus</strong> : une bague légèrement trop grande se rétrécit toujours mieux qu'une trop petite (retouches possibles).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- GUIDE -->
+  <section class="block">
+    <div class="card">
+      <h2>Plan A : récolter la taille en secret</h2>
+      <ol>
+        <li><strong>La méthode du fil</strong> (ci-dessus) : 2 minutes, discret, fonctionne pour tous les doigts. Prévoyez un fil solide et une règle.</li>
+        <li><strong>Emprunter une bague</strong> : si la personne porte déjà une bague à l'annulaire gauche, glissez-la sur un joint en caoutchouc d'un stylo, tracez à l'intérieur avec un feutre, puis mesurez le diamètre au trait. Notre <a href="index.html">calculateur</a> convertit.</li>
+        <li><strong>Le complice</strong> : un ami, un parent ou un enfant peut mesurer « pour jouer » pendant que la personne dort ou est distraite.</li>
+        <li><strong>Les indices indirects</strong> : demandez à quelqu'un de lui demander sa taille « pour un cadeau d'anniversaire d'une amie » — en général, la personne répond sans se méfier.</li>
+        <li><strong>Le bon de mesure</strong> : imprimez un anneau de taille (disponible sur nos pages de conversion) et faites-le essayer en le faisant passer pour un gadget.</li>
+      </ol>
+
+      <h2>Plan B : si vous n'avez rien pu mesurer</h2>
+      <ul>
+        <li><strong>Choisir la moyenne</strong> : en France, l'annulaire gauche d'une femme se situe souvent en <strong>52</strong>, celui d'un homme en <strong>62</strong>. C'est un pari raisonnable.</li>
+        <li><strong>La bague ajustable</strong> : les modèles ouverts, à jonc ou à chevalière se règlent sur place — zéro risque.</li>
+        <li><strong>Le bon d'achat</strong> : beaucoup de joailliers offrent un bon d'échange de taille (souvent gratuit la première fois). Demandez-le avant d'acheter.</li>
+        <li><strong>Échanger après coup</strong> : gardez la facture et échangez en douce « pour le modèle ». La plupart des marques acceptent sous 30 jours.</li>
+      </ul>
+
+      <div class="notice">⚠️ <strong>Attention au doigt qui gonfle</strong> : mesurez en milieu de journée, à température normale, jamais au réveil ni après un repas salé. Et offrez toujours la bague sur l'<strong>annulaire gauche</strong> : c'est la coutume en France (le doigt qui, selon la légende, contient la « veine d'amour »).</div>
+
+      <h2>Quel budget, quel métal ?</h2>
+      <p>Pour une première bague, l'<strong>or jaune 18 carats</strong> reste le repère : solide, intemporel, il conserve une valeur métal (voir <a href="valeur-or.html">notre calculateur de valeur de l'or</a>). L'argent925 est plus accessible mais se raye ; l'or blanc demande un rhodiage périodique. Côté pierre, un diamant de 0,20 ct en qualité courante suffit largement à marquer le coup — et se certifie (rapport GIA ou équivalent).</p>
+
+      <h2>La checklist du cadeau parfait</h2>
+      <ul>
+        <li>☐ Taille vérifiée par au moins deux méthodes (fil + bague existante, ou fil + moyenne)</li>
+        <li>☐ Doigt mesuré à bonne température, en milieu de journée</li>
+        <li>☐ Facture et politique d'échange de taille conservées</li>
+        <li>☐ Boîte et écrin prêts (une surprise se joue aussi à la présentation)</li>
+        <li>☐ Éventuellement : graver l'intérieur (initiales, date) — prévoir 3 à 7 jours de délai</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SOUS-OUTILS -->
+  <section class="block">
+    <h2>Autres outils gratuits du site</h2>
+    <div class="tools-cards">
+      <a class="tool-card" href="index.html">
+        <div class="ico">💍</div>
+        <h3>Calculateur de taille</h3>
+        <p>Baguier virtuel : 3 méthodes pour trouver la taille exacte.</p>
+      </a>
+      <a class="tool-card" href="conversion-tailles-bague.html">
+        <div class="ico">📋</div>
+        <h3>Conversion des tailles</h3>
+        <p>Tableau complet FR/DE, EU/ISO, UK, US — demi-tailles comprises.</p>
+      </a>
+      <a class="tool-card" href="valeur-or.html">
+        <div class="ico">🪙</div>
+        <h3>Valeur de l'or</h3>
+        <p>Poids × carats → estimation de la valeur de votre bijou.</p>
+      </a>
+      <a class="tool-card" href="faq.html">
+        <div class="ico">❓</div>
+        <h3>Questions fréquentes</h3>
+        <p>Échanges, retouches, bagues ajustables : toutes les réponses.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq-section">
+    <h2>Questions fréquentes</h2>
+    <details>
+      <summary>Combien de temps à l'avance faut-il préparer le cadeau ?</summary>
+      <p>Comptez <strong>2 à 3 semaines</strong> : une semaine pour récolter la discrètement la taille, le temps de la commande ou de la taille d'essayage, et une marge pour un éventuel échange. Pour une gravure, ajoutez une semaine.</p>
+    </details>
+    <details>
+      <summary>Peut-on offrir une bague ajustable ?</summary>
+      <p>Oui, et c'est la solution zéro-risque : les modèles à jonc ouvert se règlent de 2 à 3 tailles. Inconvénient : ils se déforment plus vite et sont moins adaptés aux bagues à pierres lourdes.</p>
+    </details>
+    <details>
+      <summary>La taille d'une bague change-t-elle avec le temps ?</summary>
+      <p>Une alliance en or blanc ou en argent peut se resserrer légèrement avec l'usage, mais un demi-numéro d'écart après deux ans est normal. Un joaillier peut l'élargir ou la resserrer (20 à 60 € selon le modèle).</p>
+    </details>
+    <details>
+      <summary>Quelle taille prendre si la personne est entre deux tailles ?</summary>
+      <p>Prenez <strong>la plus grande</strong> pour un cadeau (moins de risque d'être bloqué au passage) et prévoyez un ajustement possible. Une bague trop grande se resserre ; une bague trop petite ne passe pas — et c'est mauvais signe le jour J.</p>
+    </details>
+    <details>
+      <summary>Faut-il mesurer l'annulaire gauche ou le droit ?</summary>
+      <p>En France, la bague se porte sur l'<strong>annulaire gauche</strong>. Mesurez ce doigt-là. S'il est nettement plus fin que le droit, le choix est facile ; sinon, privilégiez toujours le doigt destiné à porter la bague.</p>
+    </details>
+    <details>
+      <summary>Peut-on faire retoucher une taille après l'achat ?</summary>
+      <p>Oui, la plupart des marques proposent un premier ajustement gratuit ou à faible coût sous 30 à 60 jours. Gardez la facture : c'est elle qui conditionne l'échange. Au-delà, un joaillier facture la retouche au poids de métal.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Taille-Bague.fr est un outil 100 % gratuit et indépendant. Aucune donnée n'est enregistrée : tout se calcule dans votre navigateur, vos mesures ne quittent jamais votre appareil.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Calculateur de taille</a>
+      <a href="conversion-tailles-bague.html">Conversion des tailles</a>
+      <a href="valeur-or.html">Valeur de l'or</a>
+      <a href="offrir-bague.html">Offrir une bague</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Taille-Bague.fr — Tous droits réservés · Outil indicatif, ne remplace pas la mesure d'un joaillier.</div>
+</footer>
+
+<script>
+(function(){
+  var LETTERS = "FGHIJKLMNOPQRSTUVWXYZ";
+  function fromCircumference(C){
+    var d = C / Math.PI;
+    var fr = Math.round(C * 2) / 2;
+    var iso = Math.round(C * 10) / 10;
+    var us = 6 + (d - 16.5) / 0.8;
+    us = Math.max(1, Math.min(13, Math.round(us * 2) / 2));
+    var n = Math.round(((d - 14.1) / 0.4) * 2);
+    n = Math.max(0, Math.min(LETTERS.length * 2 - 1, n));
+    var uk = LETTERS.charAt(Math.floor(n / 2)) + (n % 2 === 1 ? "1/2" : "");
+    return {fr:fr, iso:iso, uk:uk, us:us, d:d, c:C};
+  }
+  document.getElementById("calc").addEventListener("click", function(){
+    var c = parseFloat(document.getElementById("fil").value);
+    if(isNaN(c) || c < 30 || c > 90){
+      alert("Saisissez la longueur du fil en millimètres (entre 30 et 90).");
+      return;
+    }
+    var o = fromCircumference(c);
+    document.getElementById("placeholder").style.display = "none";
+    document.getElementById("resultBody").style.display = "block";
+    document.getElementById("sizeFR").textContent = "Offrez la taille " + o.fr;
+    document.getElementById("sizeSub").textContent = "FR/DE " + o.fr + " · EU/ISO " + o.iso + " mm";
+    document.getElementById("resultSub").textContent =
+      "Fil de " + c.toString().replace(".", ",") + " mm → diamètre intérieur " + o.d.toFixed(2).replace(".", ",") + " mm.";
+    document.getElementById("eqs").innerHTML =
+      '<div class="eq">FR / DE<b>' + o.fr + '</b></div>' +
+      '<div class="eq">EU / ISO<b>' + o.iso + ' mm</b></div>' +
+      '<div class="eq">UK<b>' + o.uk + '</b></div>' +
+      '<div class="eq">US<b>' + o.us + '</b></div>';
+    var warn = document.getElementById("warn");
+    warn.style.display = "block";
+    warn.textContent = "💡 Vérifiez la mesure une seconde fois avant d'acheter : deux lectures du même fil diffèrent souvent de 1 à 2 mm.";
+    if(window.innerWidth < 760){
+      document.getElementById("result").scrollIntoView({behavior:"smooth", block:"center"});
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

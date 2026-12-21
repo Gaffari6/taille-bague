@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculateur & Baguier Virtuel de Taille de Bague : FR/DE, EU, UK, US en 10 secondes</title>
+<meta name="description" content="Trouvez votre taille de bague exacte (FR/DE 44-72, EU/ISO, UK, US) en 3 méthodes : diamètre d'une bague, circonférence du doigt ou calibrage écran avec une carte bancaire. Gratuit et sans inscription.">
+<link rel="canonical" href="https://gaffari6.github.io/taille-bague/">
+<meta property="og:title" content="Calculateur & Baguier Virtuel de Taille de Bague Gratuit">
+<meta property="og:description" content="3 méthodes pour trouver sa taille de bague : diamètre, circonférence ou calibrage écran. Équivalences FR/EU/UK/US.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Calculateur de Taille de Bague",
+  "url":"https://gaffari6.github.io/taille-bague/",
+  "applicationCategory":"LifestyleApplication",
+  "operatingSystem":"Any",
+  "browserRequirements":"Requires JavaScript",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}
+}
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>💍</span> Taille-Bague.fr</a>
+    <nav class="main">
+      <a href="index.html">Calculateur</a>
+      <a href="conversion-tailles-bague.html">Conversion des tailles</a>
+      <a href="valeur-or.html">Valeur de l'or</a>
+      <a href="offrir-bague.html">Offrir une bague</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Sans inscription</span>
+    <h1>Calculateur de <em>Taille de Bague</em> — le baguier virtuel</h1>
+    <p class="lead">Trois méthodes pour trouver la bonne taille : le diamètre d'une bague existante, le tour du doigt, ou un calibrage écran avec votre carte bancaire. On convertit tout de suite en FR/DE, EU/ISO, UK et US, demi-tailles comprises.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <!-- FORMULAIRE -->
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px;color:var(--primary-dark)">Choisissez votre méthode</h2>
+
+        <div class="field">
+          <label for="method">Méthode de mesure</label>
+          <select id="method">
+            <option value="diameter">1. Mesurer le diamètre intérieur d'une bague existante</option>
+            <option value="circumference">2. Mesurer le tour (circonférence) du doigt</option>
+            <option value="screen">3. Calibrage écran avec une carte bancaire</option>
+          </select>
+        </div>
+
+        <!-- Méthode 1 : diamètre -->
+        <div id="panel-diameter">
+          <div class="field">
+            <label for="diameter">Diamètre intérieur de la bague — en mm</label>
+            <input type="number" id="diameter" min="10" max="30" step="0.1" placeholder="Ex : 16,5" inputmode="decimal">
+            <p class="hint">Mesurez le plus grand diamètre intérieur, d'un bord à l'autre, avec une règle ou un pied à coulisse.</p>
+          </div>
+          <button class="btn" id="calc1" type="button">Calculer la taille →</button>
+        </div>
+
+        <!-- Méthode 2 : circonférence -->
+        <div id="panel-circumference" style="display:none">
+          <div class="field">
+            <label for="circumference">Tour du doigt (circonférence) — en mm</label>
+            <input type="number" id="circumference" min="35" max="80" step="0.5" placeholder="Ex : 52" inputmode="decimal">
+            <p class="hint">Enroulez un ruban ou un papier autour du doigt, marquez la jonction, mesurez la longueur en mm.</p>
+          </div>
+          <button class="btn" id="calc2" type="button">Calculer la taille →</button>
+        </div>
+
+        <!-- Méthode 3 : calibrage écran -->
+        <div id="panel-screen" style="display:none">
+          <div class="field">
+            <label for="cardw">Étape 1 — Calibrage : largeur de la carte bancaire affichée</label>
+            <input type="range" id="cardw" min="70" max="100" step="0.1" value="85.6">
+            <p class="hint">Une carte bancaire mesure <strong>85,6 mm de large</strong>. Posez votre carte sur l'écran et bougez le curseur jusqu'à ce que les deux largeurs coïncident exactement.</p>
+          </div>
+
+          <div style="display:flex;justify-content:center;margin:14px 0">
+            <div id="cardRef" style="width:85.6mm;height:54mm;background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:8px;display:flex;align-items:flex-end;justify-content:flex-start;padding:8px;color:#fff;font-size:.7rem;box-shadow:0 4px 14px rgba(0,0,0,.15)">BANQUE · 85,6 mm</div>
+          </div>
+
+          <div class="field">
+            <label for="circled">Étape 2 — Taille du cercle à faire correspondre à la bague (ou au doigt)</label>
+            <input type="range" id="circled" min="10" max="30" step="0.1" value="16.5">
+            <p class="hint">Réglez le curseur jusqu'à ce que le cercle corresponde au diamètre intérieur de la bague posée à plat sur l'écran (ou au doigt). Résultat mis à jour en direct.</p>
+          </div>
+
+          <div style="display:flex;justify-content:center;margin:8px 0 4px">
+            <div id="circleRef" style="width:16.5mm;height:16.5mm;border:3px dashed var(--primary);border-radius:50%;background:var(--primary-light)"></div>
+          </div>
+          <p class="hint" style="text-align:center" id="circleLabel">Cercle affiché : Ø 16,5 mm</p>
+        </div>
+
+        <button class="btn secondary" id="reset" type="button" style="margin-top:14px">Réinitialiser</button>
+      </div>
+
+      <!-- RÉSULTAT -->
+      <div class="card">
+        <div class="result" id="result" aria-live="polite">
+          <p class="placeholder" id="placeholder">Votre taille s'affichera ici 👇<br>Choisissez une méthode, saisissez votre mesure puis cliquez sur « Calculer ».</p>
+          <div id="resultBody" style="display:none">
+            <div class="size" id="sizeFR">—</div>
+            <div class="cup" id="sizeSub">—</div>
+            <p class="sub" id="resultSub"></p>
+            <div class="equivalences" id="eqs"></div>
+          </div>
+        </div>
+
+        <div class="notice" id="warn" style="display:none"></div>
+
+        <p class="hint" style="margin-top:14px;text-align:center">💡 Astuce : le doigt change avec la température. Mesurez à <strong>20 °C environ</strong>, en fin de journée, et privilégiez l'oreille gauche (plus fine) pour la main.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOUS-OUTILS -->
+  <section class="block">
+    <h2>Autres outils gratuits du site</h2>
+    <div class="tools-cards">
+      <a class="tool-card" href="conversion-tailles-bague.html">
+        <div class="ico">📋</div>
+        <h3>Conversion des tailles</h3>
+        <p>Tableau complet FR/DE, EU/ISO, UK, US — pays par pays, demi-tailles comprises.</p>
+      </a>
+      <a class="tool-card" href="valeur-or.html">
+        <div class="ico">🪙</div>
+        <h3>Valeur de l'or</h3>
+        <p>Poids en grammes × carats → estimation de la valeur de votre bijou.</p>
+      </a>
+      <a class="tool-card" href="offrir-bague.html">
+        <div class="ico">🎁</div>
+        <h3>Offrir une bague</h3>
+        <p>Guide complet + méthode du fil pour ne jamais se tromper de taille.</p>
+      </a>
+      <a class="tool-card" href="faq.html">
+        <div class="ico">❓</div>
+        <h3>Questions fréquentes</h3>
+        <p>Demi-tailles, bagues ajustables, doigts gonflés : toutes les réponses.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTENU SEO -->
+  <section class="block">
+    <div class="card">
+      <h2>Comment utiliser ce baguier virtuel ?</h2>
+      <p>Trouver sa <strong>taille de bague</strong> sans baguier en métal tient à trois paramètres : le <strong>diamètre intérieur</strong> de la bague, le <strong>tour du doigt</strong> (sa circonférence) et le système de numérotation du pays. Notre calculateur accepte les deux premiers et restitue les quatre références les plus utilisées en Europe : <strong>FR/DE (44 à 72), EU/ISO en millimètres, UK (lettres J à Z) et US (1 à 13)</strong>, demi-tailles comprises.</p>
+      <ol>
+        <li><strong>Méthode 1 — la bague existante :</strong> choisissez une bague qui vous va bien à un doigt donné, mesurez son diamètre intérieur au plus large (de bord à bord, à l'intérieur) avec une règle ou un pied à coulisse, en millimètres. Le calculateur multiplie par π pour retrouver le tour, puis convertit.</li>
+        <li><strong>Méthode 2 — le tour du doigt :</strong> enroulez un morceau de papier ou un fil non élastique autour de la base du doigt, sans serrer, marquez le point de jonction et mesurez la longueur obtenue. Ce nombre est directement la taille EU/ISO.</li>
+        <li><strong>Méthode 3 — le calibrage écran :</strong> plus pratique quand vous n'avez ni règle ni bague sous la main. Vous ajustez un rectangle à la forme exacte d'une <strong>carte bancaire (85,6 mm de large)</strong> posée sur l'écran, puis un cercle dont vous réglez le diamètre jusqu'à ce qu'il corresponde à l'intérieur de la bague ou à votre doigt.</li>
+      </ol>
+
+      <div class="notice">
+        ⚠️ <strong>La mesure écran dépend de la densité de pixels de l'écran.</strong> Deux ordinateurs affichent le même nombre de millimètres de façon différente (écran Retina, Windows avec zoom à 125 %, téléphone haute définition). Le calibrage à la carte bancaire corrige une grande partie de l'écart, mais pour une bague de fiançailles ou une alliance, confirmez toujours la mesure avec un ruban à mesurer ou en boutique.
+      </div>
+
+      <h3>Quelles sont les tailles les plus fréquentes ?</h3>
+      <p>Côté femme, les tailles les plus vendues en France tournent autour du <strong>52 à 54</strong> (tour de doigt de 52 à 54 mm, soit un diamètre d'environ 16,5 à 17,2 mm). Côté homme, la moyenne se situe plutôt entre <strong>62 et 66</strong>. L'annulaire gauche est en général un demi-numéro plus fin que l'annulaire droit : si vous hésitez entre deux tailles, choisissez la plus petite pour une bague fermée, et la plus grande pour une bague qui doit passer facilement au-dessus de la phalange.</p>
+
+      <h3>Pourquoi préférer un calculateur en ligne à une estimation ?</h3>
+      <p>Parce qu'une erreur d'un demi-numéro se voit : une bague trop serrée marque la peau et devient impossible à retirer le soir, une bague trop grande tourne constamment et risque de tomber. Le calculateur applique les standards de conversion internationaux (ISO 8653 pour l'Europe, échelle américaine et britannique) pour vous donner une base fiable, puis vous n'avez plus qu'à choisir votre modèle.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq-section">
+    <h2>Questions fréquentes</h2>
+    <details>
+      <summary>Comment convertir le diamètre d'une bague en taille ?</summary>
+      <p>Multipliez le diamètre intérieur par π (3,1416) pour obtenir le tour : c'est la taille EU/ISO et FR/DE. Exemple : 16,5 mm × 3,1416 ≈ 51,8 mm, soit une <strong>taille 52</strong>. Ensuite, le US se calcule par US = 6 + (diamètre − 16,5) / 0,8. Le calculateur fait tout ça pour vous.</p>
+    </details>
+    <details>
+      <summary>Les tailles FR/DE et EU/ISO sont-elles les mêmes ?</summary>
+      <p>Oui. En Europe, la taille de bague correspond au <strong>tour du doigt en millimètres</strong> : une taille 52 française ou allemande = 52 mm de circonférence interne = taille ISO 52. C'est le système le plus simple, et c'est celui utilisé dans la majorité des bijouteries françaises.</p>
+    </details>
+    <details>
+      <summary>Que faire si je suis entre deux tailles ?</summary>
+      <p>Pour une bague fermée (alliance, chevalière), prenez toujours la <strong>plus petite</strong> : le métal s'assouplit légèrement avec le temps et un doigt trop serré devient vite inconfortable. Pour une bague à ouverture ou à passer, prenez la plus grande. Un demi-numéro fait souvent la différence entre « juste » et « parfait ».</p>
+    </details>
+    <details>
+      <summary>Le calibrage écran est-il vraiment fiable ?</summary>
+      <p>Il donne une excellente indication, à condition de calibrer soigneusement avec la carte bancaire (85,6 mm). Mais la densité de pixels, le zoom du navigateur et le type d'écran introduisent une marge d'erreur de ±0,5 à 1 taille. Considérez-le comme un premier choix, puis vérifiez avec un ruban ou en boutique pour un achat important.</p>
+    </details>
+    <details>
+      <summary>Peut-on mesurer son doigt avec un simple fil ?</summary>
+      <p>Oui : enroulez un fil non élastique autour du doigt, sans serrer, marquez le point où le fil se rejoint, déroulez-le et mesurez la longueur au millimètre près. C'est exactement la méthode 2 du calculateur, et c'est la méthode utilisée par tous les joailliers. Notre <a href="offrir-bague.html">guide « offrir une bague »</a> détaille la démarche pas à pas.</p>
+    </details>
+    <details>
+      <summary>Les tailles de bague changent-elles au cours de la journée ?</summary>
+      <p>Oui, les doigts gonflent le soir, par forte chaleur, après un effort ou en période de grossesse. Mesurez à <strong>heure fixe, en milieu de journée, à température normale</strong>. Si vous mesurez le matin, ajoutez un demi-numéro ; le soir, soustrayez-en un demi.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Taille-Bague.fr est un outil 100 % gratuit et indépendant. Aucune donnée n'est enregistrée : tout se calcule dans votre navigateur, vos mesures ne quittent jamais votre appareil.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Calculateur de taille</a>
+      <a href="conversion-tailles-bague.html">Conversion des tailles</a>
+      <a href="valeur-or.html">Valeur de l'or</a>
+      <a href="offrir-bague.html">Offrir une bague</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Taille-Bague.fr — Tous droits réservés · Outil indicatif, ne remplace pas la mesure d'un joaillier.</div>
+</footer>
+
+<script>
+(function(){
+  // Ordre alphabétique des tailles britanniques : F = 14,1 mm de diamètre, pas de 0,4 mm
+  var LETTERS = "FGHIJKLMNOPQRSTUVWXYZ";
+
+  function fromCircumference(C){
+    var d = C / Math.PI;
+    var fr = Math.round(C * 2) / 2;                 // FR/DE = tour en mm (demi-tailles)
+    var iso = Math.round(C * 10) / 10;
+    var us = 6 + (d - 16.5) / 0.8;                  // US 6 = Ø 16,5 mm
+    us = Math.max(1, Math.min(13, Math.round(us * 2) / 2));
+    var k = (d - 14.1) / 0.4;                       // F = Ø 14,1 mm, pas de 0,4 mm
+    var n = Math.round(k * 2);                      // demi-tailles
+    n = Math.max(0, Math.min(LETTERS.length * 2 - 1, n));
+    var base = Math.floor(n / 2);
+    var uk = LETTERS.charAt(base) + (n % 2 === 1 ? "1/2" : "");
+    return {fr:fr, iso:iso, uk:uk, us:us, d:d, c:C};
+  }
+
+  var state = "diameter";
+  var last = null;
+
+  function render(o){
+    last = o;
+    document.getElementById("placeholder").style.display = "none";
+    document.getElementById("resultBody").style.display = "block";
+    document.getElementById("sizeFR").textContent = "Taille " + o.fr;
+    document.getElementById("sizeSub").textContent = "FR/DE " + o.fr + " · EU/ISO " + o.iso + " mm";
+    document.getElementById("resultSub").textContent =
+      "Diamètre intérieur " + o.d.toFixed(2) + " mm — tour de " + o.c.toFixed(1) + " mm.";
+    document.getElementById("eqs").innerHTML =
+      '<div class="eq">FR / DE<b>' + o.fr + '</b></div>' +
+      '<div class="eq">EU / ISO<b>' + o.iso + ' mm</b></div>' +
+      '<div class="eq">UK<b>' + o.uk + '</b></div>' +
+      '<div class="eq">US<b>' + o.us + '</b></div>' +
+      '<div class="eq">Ø intérieur<b>' + o.d.toFixed(2) + ' mm</b></div>';
+
+    var warn = document.getElementById("warn");
+    if(o.fr < 44 || o.fr > 72){
+      warn.style.display = "block";
+      warn.textContent = "⚠️ Taille hors des standards (44-72) — mesure atypique : vérifiez votre mesure avec une règle.";
+    } else if(o.us <= 1 || o.us >= 13){
+      warn.style.display = "block";
+      warn.textContent = "⚠️ Taille américaine limite : pour les très grandes ou très petites tailles, privilégiez la référence EU/ISO.";
+    } else {
+      warn.style.display = "none";
+    }
+
+    if(window.innerWidth < 760){
+      document.getElementById("result").scrollIntoView({behavior:"smooth", block:"center"});
+    }
+  }
+
+  function calcFromDiameter(d){
+    if(isNaN(d) || d < 8 || d > 40){
+      alert("Saisissez un diamètre intérieur plausible (entre 8 et 40 mm).");
+      return;
+    }
+    render(fromCircumference(d * Math.PI));
+  }
+
+  function calcFromCircumference(c){
+    if(isNaN(c) || c < 30 || c > 90){
+      alert("Saisissez un tour de doigt plausible (entre 30 et 90 mm).");
+      return;
+    }
+    render(fromCircumference(c));
+  }
+
+  // Méthodes
+  var sel = document.getElementById("method");
+  sel.addEventListener("change", function(){
+    state = sel.value;
+    document.getElementById("panel-diameter").style.display = state === "diameter" ? "block" : "none";
+    document.getElementById("panel-circumference").style.display = state === "circumference" ? "block" : "none";
+    document.getElementById("panel-screen").style.display = state === "screen" ? "block" : "none";
+    if(state === "screen") updateScreen();
+  });
+
+  document.getElementById("calc1").addEventListener("click", function(){
+    calcFromDiameter(parseFloat(document.getElementById("diameter").value));
+  });
+  document.getElementById("calc2").addEventListener("click", function(){
+    calcFromCircumference(parseFloat(document.getElementById("circumference").value));
+  });
+
+  // Calibrage écran
+  function updateScreen(){
+    var cw = parseFloat(document.getElementById("cardw").value);
+    var cd = parseFloat(document.getElementById("circled").value);
+    document.getElementById("cardRef").style.width = cw + "mm";
+    document.getElementById("circleRef").style.width = cd + "mm";
+    document.getElementById("circleRef").style.height = cd + "mm";
+    document.getElementById("circleLabel").textContent = "Cercle affiché : Ø " + cd.toFixed(1).replace(".", ",") + " mm";
+    render(fromCircumference(cd * Math.PI));
+  }
+  document.getElementById("cardw").addEventListener("input", updateScreen);
+  document.getElementById("circled").addEventListener("input", updateScreen);
+
+  document.getElementById("reset").addEventListener("click", function(){
+    document.getElementById("diameter").value = "";
+    document.getElementById("circumference").value = "";
+    document.getElementById("placeholder").style.display = "block";
+    document.getElementById("resultBody").style.display = "none";
+    document.getElementById("warn").style.display = "none";
+    last = null;
+  });
+})();
+</script>
+
+</body>
+</html>

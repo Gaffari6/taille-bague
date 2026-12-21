@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculateur de Valeur de l'Or : Poids × Carats → Estimation en €</title>
+<meta name="description" content="Estimez la valeur de votre bijou en or : poids en grammes × carats (24, 22, 18, 14, 9) × cours de l'or. Calcul rapide, taux de finesse et comparaison des purités.">
+<link rel="canonical" href="https://gaffari6.github.io/taille-bague/valeur-or.html">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Calculateur de valeur de l'or",
+  "url":"https://gaffari6.github.io/taille-bague/valeur-or.html",
+  "applicationCategory":"FinanceApplication",
+  "operatingSystem":"Any",
+  "browserRequirements":"Requires JavaScript",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}
+}
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="logo" href="index.html"><span>💍</span> Taille-Bague.fr</a>
+    <nav class="main">
+      <a href="index.html">Calculateur</a>
+      <a href="conversion-tailles-bague.html">Conversion des tailles</a>
+      <a href="valeur-or.html">Valeur de l'or</a>
+      <a href="offrir-bague.html">Offrir une bague</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="breadcrumb"><a href="index.html">Accueil</a> / Valeur de l'or</div>
+
+<main>
+  <div class="hero">
+    <span class="badge">Gratuit · Sans inscription</span>
+    <h1>Calculateur de <em>Valeur de l'Or</em></h1>
+    <p class="lead">Poids en grammes × carats × cours de l'or : obtenez l'estimation du métal précieux de votre bague, alliance ou bijou en une seconde.</p>
+  </div>
+
+  <div class="tool-wrap">
+    <div class="tool-grid">
+      <div class="card">
+        <h2 style="font-size:1.15rem;margin-bottom:18px;color:var(--primary-dark)">Votre bijou</h2>
+
+        <div class="field">
+          <label for="weight">1. Poids du bijou — en grammes</label>
+          <input type="number" id="weight" min="0.1" max="500" step="0.1" placeholder="Ex : 4,5" inputmode="decimal">
+          <p class="hint">Pesez-le sur une balance de cuisine au gramme près, ou demandez le poids en bijouterie.</p>
+        </div>
+
+        <div class="field">
+          <label for="carat">2. Titre de l'or (carats)</label>
+          <select id="carat">
+            <option value="24">24 carats — or pur (999 ‰)</option>
+            <option value="22">22 carats — bijoux indiens/proche-orient (916 ‰)</option>
+            <option value="18" selected>18 carats — bijouterie fine (750 ‰)</option>
+            <option value="14">14 carats — bijoux courants (585 ‰)</option>
+            <option value="9">9 carats — bijoux d'entrée de gamme (375 ‰)</option>
+          </select>
+          <p class="hint">Cherchez le poinçon gravé dans l'intérieur du bijou : 750 = 18K, 585 = 14K, 375 = 9K.</p>
+        </div>
+
+        <div class="field">
+          <label for="price">3. Cours de l'or — en € le gramme</label>
+          <input type="number" id="price" min="1" max="500" step="0.01" value="75" inputmode="decimal">
+          <p class="hint">Valeur par défaut indicative. Le cours de l'or fluctue chaque jour : renseignez-vous sur une place de marché avant de vendre.</p>
+        </div>
+
+        <button class="btn" id="calc" type="button">Estimer la valeur →</button>
+        <button class="btn secondary" id="reset" type="button" style="margin-top:10px">Réinitialiser</button>
+      </div>
+
+      <div class="card">
+        <div class="result" id="result" aria-live="polite">
+          <p class="placeholder" id="placeholder">Votre estimation s'affichera ici 👇<br>Saisissez le poids, le titre et le cours, puis cliquez sur « Estimer ».</p>
+          <div id="resultBody" style="display:none">
+            <div class="size" id="value">—</div>
+            <div class="cup" id="purity">—</div>
+            <p class="sub" id="resultSub"></p>
+            <div class="equivalences" id="eqs"></div>
+          </div>
+        </div>
+
+        <div class="notice" id="warn" style="display:none"></div>
+
+        <p class="hint" style="margin-top:14px;text-align:center">💡 Un rachat en or paie généralement <strong>70 à 90 % de la valeur du métal</strong> : la différence couvre le contrôle du titre, les frais et la marge du professionnel.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOUS-OUTILS -->
+  <section class="block">
+    <h2>Autres outils gratuits du site</h2>
+    <div class="tools-cards">
+      <a class="tool-card" href="index.html">
+        <div class="ico">💍</div>
+        <h3>Calculateur de taille</h3>
+        <p>Baguier virtuel : trouvez votre taille FR/EU/UK/US en 3 méthodes.</p>
+      </a>
+      <a class="tool-card" href="conversion-tailles-bague.html">
+        <div class="ico">📋</div>
+        <h3>Conversion des tailles</h3>
+        <p>Tableau complet FR/DE, EU/ISO, UK, US — demi-tailles comprises.</p>
+      </a>
+      <a class="tool-card" href="offrir-bague.html">
+        <div class="ico">🎁</div>
+        <h3>Offrir une bague</h3>
+        <p>Guide complet + méthode du fil pour ne jamais se tromper.</p>
+      </a>
+      <a class="tool-card" href="faq.html">
+        <div class="ico">❓</div>
+        <h3>Questions fréquentes</h3>
+        <p>Carats, titres, poinçons : toutes les réponses sur l'or.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTENU SEO -->
+  <section class="block">
+    <div class="card">
+      <h2>Comment calculer la valeur d'un bijou en or ?</h2>
+      <p>La valeur d'un bijou en or repose sur trois ingrédients : son <strong>poids</strong>, son <strong>titre</strong> (la part d'or pur qu'il contient) et le <strong>cours du marché</strong> de l'or. La formule est simple :</p>
+      <p><strong>Valeur = poids en grammes × (carats ÷ 24) × cours du gramme d'or.</strong></p>
+      <p>Exemple concret : une bague de <strong>4,5 g en 18 carats</strong>, avec l'or à 75 € le gramme : 4,5 × (18/24) × 75 = 4,5 × 0,75 × 75 = <strong>253 €</strong> de métal précieux. Ce chiffre est un plafond : un professionnel qui rachète le bijou proposera généralement entre 70 et 90 % de cette somme, car il doit revendre le métal, finir l'affinage et dégager une marge.</p>
+
+      <h3>Que veut dire « carats » exactement ?</h3>
+      <p>Le carat mesure la <strong>pureté de l'alliage</strong> : 24 carats = or pur (999 ‰), 18 carats = 75 % d'or pur (le standard de la bijouterie fine française), 14 carats = 58,5 %, 9 carats = 37,5 %. Attention à ne pas confondre avec le <strong>karat de couleur</strong> utilisé aux États-Unis (K, or jaune/blanc/rose), ni avec les pierres précieuses, où le carat mesure le poids (1 ct = 0,2 g).</p>
+
+      <div class="notice">
+        ⚠️ <strong>Cette estimation porte sur la valeur du métal seul.</strong> Une bague de créateur, une montre ancienne ou un bijou sertie de pierres a une valeur marchande supérieure (ou inférieure) à son poids en or. Pour une vente, faites toujours contrôler le titre par un professionnel : un test à l'acide ou une analyse au spectromètre confirme le poinçon.
+      </div>
+
+      <h3>Où trouver le poids et le titre de son bijou ?</h3>
+      <p>Le <strong>poids</strong> : sur une balance précise (0,1 g), ou chez un bijelier qui le pèsera gratuitement. Le <strong>titre</strong> : gravé en petit à l'intérieur du bijou, sous forme de millièmes — 750, 585, 375 — accompagné éventuellement d'un poinçon de tête (tête d'aigle pour l'or 18K en France, tête de sanglier pour le 750 ‰ depuis 2010). Sans poinçon lisible, seul un test de titrage peut trancher.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq-section">
+    <h2>Questions fréquentes</h2>
+    <details>
+      <summary>Quelle est la différence entre carat et karat ?</summary>
+      <p>Le <strong>carat</strong> (c) français mesure la pureté de l'or : 18 c = 75 % d'or pur. Le <strong>karat</strong> (K) américain mesure la même chose avec une échelle sur 24 : 18K = 18 carats. Pour les pierres précieuses, le carat mesure le poids (1 c = 0,2 g). Trois usages pour un même mot !</p>
+    </details>
+    <details>
+      <summary>Comment reconnaître le titre d'un bijou sans poinçon ?</summary>
+      <p>Le poinçon est gravé à l'intérieur : 750 (18K), 585 (14K), 375 (9K), 999 (pur). S'il est effacé, seul un professionnel peut trancher avec un test à l'acide ou un analyseur. Méfiez-vous des « or plaqué » : une fine couche d'or sur un métal commun, dont la valeur est quasi nulle.</p>
+    </details>
+    <details>
+      <summary>Pourquoi le rachat paie-t-il moins que le cours affiché ?</summary>
+      <p>Parce que le acheteur doit contrôler le titre, fondre et revendre le métal, et dégager une marge. Comptez 70 à 90 % de la valeur du métal selon les maisons, la quantité et la négociation. Les maisons de rachat en vitrine sont souvent en bas de fourchette, les transactions en ligne entre professionnels en haut.</p>
+    </details>
+    <details>
+      <summary>Les pierres comptent-elles dans la valeur ?</summary>
+      <p>Non, pour le calcul du métal. Une pierre précieuse sertie a sa propre valeur (certificat GIA, 4C pour les diamants) mais elle n'est pas incluse dans le poids d'or. Un bijou à pierres se vend souvent « en bloc », avec un surcout lié aux gemmes.</p>
+    </details>
+    <details>
+      <summary>L'or blanc contient-il autant d'or que l'or jaune ?</summary>
+      <p>Oui, si le titre est le même : une bague en or blanc 18 carats contient exactement 75 % d'or pur comme en or jaune ou rose. La différence vient de l'alliage (palladium, rhodium, cuivre) qui change la couleur, pas la teneur en or.</p>
+    </details>
+    <details>
+      <summary>Faut-il fondre son bijou pour en connaître la valeur ?</summary>
+      <p>Non. Un contrôle non destructif (balance + poinçon ou analyseur XRF) suffit dans la quasi-totalité des cas. La fonte n'intervient que pour la refonte ou, parfois, pour les bijoux anciens dont le titre est douteux.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-inner">
+    <div>
+      <h4>À propos</h4>
+      <p>Taille-Bague.fr est un outil 100 % gratuit et indépendant. Aucune donnée n'est enregistrée : tout se calcule dans votre navigateur, vos mesures ne quittent jamais votre appareil.</p>
+    </div>
+    <div>
+      <h4>Outils</h4>
+      <a href="index.html">Calculateur de taille</a>
+      <a href="conversion-tailles-bague.html">Conversion des tailles</a>
+      <a href="valeur-or.html">Valeur de l'or</a>
+      <a href="offrir-bague.html">Offrir une bague</a>
+    </div>
+    <div>
+      <h4>Informations</h4>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Taille-Bague.fr — Tous droits réservés · Outil indicatif, ne remplace pas l'avis d'un professionnel.</div>
+</footer>
+
+<script>
+(function(){
+  function eur(n){
+    return n.toLocaleString("fr-FR",{minimumFractionDigits:0,maximumFractionDigits:0}) + " €";
+  }
+  function calc(){
+    var w = parseFloat(document.getElementById("weight").value);
+    var c = parseFloat(document.getElementById("carat").value);
+    var p = parseFloat(document.getElementById("price").value);
+    if(isNaN(w) || w <= 0){ alert("Saisissez le poids du bijou en grammes."); return; }
+    if(isNaN(p) || p <= 0){ alert("Saisissez le cours de l'or en € le gramme."); return; }
+
+    var pure = w * (c / 24);
+    var value = pure * p;
+    var low = value * 0.7, high = value * 0.9;
+
+    document.getElementById("placeholder").style.display = "none";
+    document.getElementById("resultBody").style.display = "block";
+    document.getElementById("value").textContent = eur(value);
+    document.getElementById("purity").textContent = c + " carats · " + Math.round(c / 24 * 1000) + " ‰ d'or pur";
+    document.getElementById("resultSub").textContent =
+      pure.toFixed(2).replace(".", ",") + " g d'or pur dans votre bijou (poids total " + w.toString().replace(".", ",") + " g).";
+    document.getElementById("eqs").innerHTML =
+      '<div class="eq">Or pur<b>' + pure.toFixed(2).replace(".", ",") + ' g</b></div>' +
+      '<div class="eq">Titre<b>' + Math.round(c / 24 * 1000) + ' ‰</b></div>' +
+      '<div class="eq">Rachat estimé<b>' + eur(low) + ' – ' + eur(high) + '</b></div>';
+
+    var warn = document.getElementById("warn");
+    if(value > 5000){
+      warn.style.display = "block";
+      warn.textContent = "⚠️ Bijou de grande valeur : faites-le estimer par deux professionnels avant toute vente, et exigez un bon de rachat écrit.";
+    } else {
+      warn.style.display = "none";
+    }
+    if(window.innerWidth < 760){
+      document.getElementById("result").scrollIntoView({behavior:"smooth", block:"center"});
+    }
+  }
+  document.getElementById("calc").addEventListener("click", calc);
+  document.getElementById("reset").addEventListener("click", function(){
+    document.getElementById("weight").value = "";
+    document.getElementById("carat").value = "18";
+    document.getElementById("price").value = "75";
+    document.getElementById("placeholder").style.display = "block";
+    document.getElementById("resultBody").style.display = "none";
+    document.getElementById("warn").style.display = "none";
+  });
+})();
+</script>
+
+</body>
+</html>
